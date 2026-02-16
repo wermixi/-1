@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Мета-теги -->
+    <meta name="author" content="Иванов И.И., группа ИС-21">
+    <meta name="description" content="Ресторан итальянской кухни La Piazza - аутентичная итальянская кухня, уютная атмосфера и фирменные блюда от шеф-повара">
+    <meta name="keywords" content="ресторан, итальянская кухня, пицца, паста, лазанья, тирамису, забронировать столик">
+    <meta name="robots" content="index,all">
+    
+    <title>La Piazza - Итальянский ресторан</title>
+    
+    <style>
+        /* Базовые стили для наглядности блоков */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        /* Основной контейнер страницы */
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+        
+        /* Шапка сайта */
+        .header {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-bottom: 3px solid #e67e22;
+        }
+        
+        .logo h1 {
+            color: #e67e22;
+            font-size: 48px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .slogan {
+            font-size: 18px;
+            color: #666;
+            font-style: italic;
+            margin: 10px 0;
+        }
+        
+        /* Навигационное меню */
+        .nav-menu {
+            background: #333;
+            padding: 15px 30px;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin-right: 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            background: #e67e22;
+        }
+        
+        /* Основной контейнер для двух колонок */
+        .main-container {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        /* Левая колонка - контент */
+        .content {
+            flex: 70%;
+            padding: 30px;
+            background: white;
+        }
+        
+        .content h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 10px;
+        }
+        
+        .content h3 {
+            color: #e67e22;
+            margin: 20px 0 10px;
+        }
+        
+        .content p {
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        /* Правая колонка - сайдбар */
+        .sidebar {
+            flex: 30%;
+            background: #f9f9f9;
+            padding: 30px;
+            border-left: 1px solid #ddd;
+        }
+        
+        .sidebar h3 {
+            color: #e67e22;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 10px;
+        }
+        
+        /* Подвал */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-top: 3px solid #e67e22;
+        }
+        
+        .footer a {
+            color: #e67e22;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Стили для таблицы */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .schedule-table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        
+        .schedule-table tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+        
+        /* Стили для списков */
+        .menu-list {
+            list-style-type: square;
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+        
+        .menu-list li {
+            color: #555;
+        }
+        
+        /* Стили для изображения */
+        .restaurant-img {
+            width: 100%;
+            border-radius: 10px;
+            border: 3px solid #e67e22;
+            margin: 15px 0;
+        }
+        
+        /* Блок акции */
+        .promo-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .promo-box h4 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        /* Блок контактов */
+        .contact-info {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .contact-info p {
+            margin: 10px 0;
+            color: #333;
+        }
+        
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #e67e22, transparent);
+            margin: 10px 0;
+        }
+
+        /* Стиль для pre (ASCII-арт) */
+        .ascii-art {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.2;
+            text-align: center;
+            border: 1px solid #e67e22;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- ШАПКА САЙТА -->
+        <div class="header">
+            <div class="logo">
+                <h1>La Piazza</h1>
+            </div>
+            <div class="slogan">
+                <i>Аутентичная итальянская кухня в самом сердце города</i>
+            </div>
+            <hr>
+            <!-- Пример использования span и CSS + Добавлен тег <br> -->
+            <p><span style="color: #e67e22; font-weight: bold;">Добро пожаловать!</span> Мы рады видеть вас в нашем ресторане<br>Ждем вас ежедневно с 12:00 до 23:00</p>
+        </div>
+
+        <!-- НАВИГАЦИЯ - ИСПРАВЛЕННЫЕ ССЫЛКИ -->
+        <div class="nav-menu">
+            <a href="index.html">Главная</a>
+            <a href="menu.html">Меню</a>
+            <a href="about.html">О нас</a>
+            <a href="booking.html">Бронирование</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="promo.html">Акции</a>
+        </div>
+
+        <!-- ОСНОВНАЯ ЧАСТЬ С ДВУМЯ КОЛОНКАМИ -->
+        <div class="main-container">
+            <!-- ЛЕВАЯ КОЛОНКА - КОНТЕНТ -->
+            <div class="content">
+                <h2>Добро пожаловать в La Piazza!</h2>
+                
+                <!-- Параграф с выравниванием -->
+                <p align="justify">
+                    <b>La Piazza</b> - это уголок Италии в центре города. Наш ресторан предлагает 
+                    <i>аутентичные итальянские блюда</i>, приготовленные по традиционным рецептам 
+                    разных регионов Италии. Мы используем только свежие продукты, многие из которых 
+                    привозятся напрямую из Италии.
+                </p>
+
+                <h3>Наши фирменные блюда:</h3>
+                <!-- Маркированный список -->
+                <ul class="menu-list">
+                    <li><b>Пицца Маргарита</b> - <i>с соусом из помидоров Сан-Марцано и моцареллой</i></li>
+                    <li><b>Паста Карбонара</b> - <i>с гуанчиале и сыром пекорино</i></li>
+                    <li><b>Лазанья Болоньезе</b> - <i>мясной соус, соус бешамель и пармезан</i></li>
+                    <li><b>Тирамису</b> - <i>десерт от шеф-повара</i></li>
+                </ul>
+
+                <h3>Интерьер ресторана</h3>
+                <!-- Изображение -->
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600" 
+                     alt="Интерьер ресторана La Piazza" 
+                     class="restaurant-img">
+                <p align="center"><small>Уютная атмосфера нашего ресторана</small></p>
+
+                <h3>О шеф-поваре</h3>
+                <p>
+                    Наш шеф-повар <b>Марко Росси</b> родом из Неаполя. Он более 20 лет работал 
+                    в ресторанах Италии, прежде чем переехать в Россию. Марко говорит: 
+                    <i><big>«Итальянская кухня</big> - это не просто еда, это <big>наша душа</big>»</i>. 
+                    Каждое блюдо в нашем ресторане готовится с любовью и уважением к традициям.
+                </p>
+
+                <h3>Отзывы наших гостей</h3>
+                <!-- Нумерованный список -->
+                <ol>
+                    <li><i>«Лучшая итальянская кухня в городе! Обязательно вернусь»</i> - Анна</li>
+                    <li><i>«Тирамису просто божественный, как в Риме»</i> - Михаил</li>
+                    <li><i>«Отличная атмосфера, приветливый персонал, вкусная еда»</i> - Елена</li>
+                </ol>
+
+                <!-- Использование тегов sub и sup + Добавлен тег <br> -->
+                <p align="right">
+                    Средний чек: <b>2500<sup>руб</sup></b><br>
+                    Детское меню от <b>500<sub>руб</sub></b>
+                </p>
+
+                <!-- НОВЫЙ БЛОК: Демонстрация тега <pre> (ASCII-арт) -->
+                <h3>Наше фирменное блюдо в ASCII-арте</h3>
+                <pre class="ascii-art">
+      ╭─────────────╮
+      │   🍕        │
+      │  🍕🍕🍕     │
+      │ 🍕🍕🍕🍕🍕  │
+      │  🍕🍕🍕     │
+      │   🍕        │
+      ╰─────────────╯
+      "Маргарита"</pre>
+                <p><small>* Изображение создано с помощью тега &lt;pre&gt;</small></p>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА - САЙДБАР -->
+            <div class="sidebar">
+                <h3>Часы работы</h3>
+                <!-- ТАБЛИЦА -->
+                <table class="schedule-table">
+                    <tr>
+                        <td><b>Понедельник - Четверг</b></td>
+                        <td>12:00 - 23:00</td>
+                    </tr>
+                    <tr>
+                        <td><b>Пятница - Суббота</b></td>
+                        <td>12:00 - 02:00</td>
+                    </tr>
+                    <tr>
+                        <td><b>Воскресенье</b></td>
+                        <td>13:00 - 23:00</td>
+                    </tr>
+                </table>
+
+                <!-- Блок с акцией -->
+                <div class="promo-box">
+                    <h4>Акция недели!</h4>
+                    <p><big>Скидка 20%</big> на всю пасту<br>по <sup>вторникам</sup> и <sub>средам</sub></p>
+                    <p><small>*При заказе от 1500 руб</small></p>
+                </div>
+
+                <h3>Специальные предложения</h3>
+                <!-- Блочный элемент для списка предложений -->
+                <div class="contact-info">
+                    <p><b>Бизнес-ланч</b> (12:00-16:00)<br>
+                    <tt>Первое + второе + напиток = 450₽</tt></p>
+                    
+                    <p><b>Романтический ужин</b><br>
+                    Скидка 15% для влюбленных пар</p>
+                    
+                    <p><b>День рождения</b><br>
+                    Десерт в подарок имениннику</p>
+                </div>
+
+                <h3>Бронирование столиков</h3>
+                <!-- Добавлены теги <br> для переноса строк -->
+                <p>
+                    <b>Телефон:</b> +7 (495) 123-45-67<br>
+                    <b>Email:</b> info@lapiazza.ru<br>
+                    <b>Адрес:</b> ул. Тверская, д. 15<br>
+                    <b>Как проехать:</b> метро Тверская, выход №3<br>
+                    <b>Время работы брони:</b> ежедневно с 10:00 до 22:00
+                </p>
+                
+                <!-- Ссылка -->
+                <p align="center">
+                    <a href="booking.html" style="color: #e67e22;">Забронировать онлайн →</a>
+                </p>
+
+                <h3>Мы в соцсетях</h3>
+                <p>
+                    <a href="https://t.me/lapiazza">Telegram</a> | 
+                    <a href="https://vk.com/lapiazza">VKontakte</a> | 
+                    <a href="https://instagram.com/lapiazza">Instagram</a>
+                </p>
+
+                <!-- Дополнительный блок с тегом <pre> для демонстрации -->
+                <h3>Наше меню в виде ASCII</h3>
+                <pre>
+╔════════════╗
+║ ПАСТА      ║
+╠════════════╣
+║ Карбонара  ║
+║ Болоньезе  ║
+║ Песто      ║
+╚════════════╝</pre>
+            </div>
+        </div>
+
+        <!-- ПОДВАЛ САЙТА -->
+        <div class="footer">
+            <p>
+                &copy; 2024 Ресторан итальянской кухни "La Piazza"<br>
+                <small>Все права защищены</small>
+            </p>
+            <!-- Добавлены теги <br> для переносов -->
+            <p>
+                <tt>Разработано: Иванов И.И., группа ИС-21</tt><br>
+                <span style="font-size: 12px;">Лабораторная работа №1: Основные теги HTML, ссылки, таблицы, фреймы</span><br>
+                <span style="font-size: 11px;">Email: ivanov@edu.ru | Тел: +7 (999) 123-45-67</span>
+            </p>
+            <!-- Комментарий в HTML -->
+            <!-- Этот сайт создан в рамках лабораторной работы по HTML -->
+            
+            <!-- Дополнительный тег <br> для отступа -->
+            <br>
+            <p>
+                <small>Использованы теги: &lt;br&gt;, &lt;pre&gt;, &lt;table&gt;, &lt;ul&gt;, &lt;ol&gt; и другие</small>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
